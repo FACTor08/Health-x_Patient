@@ -22,7 +22,9 @@ public class SecurityConfigurations {
                     .sessionManagement(s ->
                             s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                     .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                    .requestMatchers("/auth/patientId").permitAll()
+                    .requestMatchers("/auth/patientId", "/swagger-ui/**",
+                            "/swagger-ui.html",
+                            "/v3/api-docs/**").permitAll()
                             .anyRequest().authenticated())
                     .oauth2ResourceServer(
                             oauth->
