@@ -38,7 +38,7 @@ public class RecordService {
             throw new IllegalArgumentException("file type not supported");
         }
         log.info("uploading user: {} image to cloudinary", data.getFirstName());
-        Map<String, Object> imageFinal = cloudinary.uploader().upload(image.getBytes(), ObjectUtils.asMap(
+        Map<?,?> imageFinal = cloudinary.uploader().upload(image.getBytes(), ObjectUtils.asMap(
         "resource_type", "image",
         "folder", "health_x/image"));
 

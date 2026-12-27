@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
-import java.util.Random;
 
 @Component
 @RequiredArgsConstructor
@@ -25,7 +24,7 @@ public class PatientMapper {
         return phone.substring(0, 4) + "****" + phone.substring(phone.length() - 3);
     }
 
-    public PatientRecord recordMapper(Map<String, Object> image, PatientRequestDTO patient) {
+    public PatientRecord recordMapper(Map<?,?> image, PatientRequestDTO patient) {
         PatientRecord patientRecord = new PatientRecord();
 
         if (patient.getFirstName() == null || patient.getLastName() == null) {
